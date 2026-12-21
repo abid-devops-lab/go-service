@@ -1,0 +1,24 @@
+[Unit]
+Description= Go Service Application
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=gosvc
+Group=gosvc
+WorkingDirectory=/opt/go-service
+EnvironmentFile=/etc/go-service/env
+
+ExecStart= /opt/go-service/go-service
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+ProtectSystem=strict
+MemoryMax=256M
+TimeoutStopSec=15
+StandardOutput=journal
+StandardError=journal
+[Install]
+WantedBy=multi-user.target
